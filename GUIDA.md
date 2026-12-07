@@ -28,11 +28,15 @@ Per le foto: trascinale nella chat. Per i video: incolla il link di YouTube.
 
 ### Modifiche piccole
 
-Testi, numero di telefono, email, una foto, un video: puoi chiedere di pubblicare subito.
+Testi, numero di telefono, email, una foto, un video.
 
-Scrivi:
+La cosa più semplice è chiedere sempre prima un’anteprima:
 
-> “Modifica e pubblica direttamente su `main`.”
+> “Modifica … e mostrami come apparirà.”
+
+Se va bene, chiedi:
+
+> “Pubblica direttamente su `main`.”
 
 `main` è la versione pubblicata del sito. OpenHands salva la modifica e la mette online. GitHub Pages impiega circa 1–2 minuti ad aggiornare il sito.
 
@@ -46,29 +50,22 @@ Scrivi:
 
 Controlla l’anteprima. Se va bene, chiedi “Pubblica”, oppure clicca **Merge** su GitHub.
 
-### Se non sei sicuro
-
-Chiedi sempre:
-
-> “Mostrami come apparirà prima di pubblicare.”
-
 ## 4. Cose da non fare
 
-- **Non fare force-push.** Serve a sovrascrivere la cronologia. Se qualcosa va storto, chiedi: “Ripristina l’ultima versione funzionante” e OpenHands torna indietro. La cronologia resta, quindi non si perde nulla.
 - Non cancellare il repository, il branch `main` o le cartelle `images/` e `fonts/`.
-- Non cambiare il dominio o il DNS: occupatene tu con [nome del referente].
+- Non cambiare il dominio o il DNS: sono gestiti da barbuz.
 - Non incollare password, token o chiavi API in chat.
 - Non modificare a mano `style.css` o `main.js` se non sai cosa stai facendo: chiedi a OpenHands.
 
 ## 5. Come controllare il sito
 
-- Sito pubblico: **https://barbuz.github.io/kekomago/** (quando GitHub Pages è attivo).
+- Sito pubblico: **https://kekomago.com/**
 - Dopo una modifica, ricarica la pagina con **Ctrl+Shift+R** (su Mac: **Cmd+Shift+R**) per evitare la cache.
 - Se non vedi la modifica, aspetta 1–2 minuti e ricarica.
 
 ## 6. Se qualcosa non funziona
 
-Scrivi a [nome del referente] oppure apri una chat con OpenHands e descrivi il problema:
+Scrivi a barbuz oppure apri una chat con OpenHands e descrivi il problema:
 
 - “Il sito mostra una pagina bianca.”
 - “La foto non si vede.”
@@ -82,13 +79,4 @@ OpenHands può controllare, correggere e, se serve, tornare a un commit preceden
 - **`main`**: la versione principale e pubblicata del sito.
 - **Commit**: un salvataggio delle modifiche.
 - **PR (Pull Request)**: una proposta di modifica da controllare prima di pubblicarla.
-- **Force-push**: sovrascrive la cronologia. Non usarlo.
 - **GitHub Pages**: il servizio che pubblica il sito.
-
-## 8. Contatti del sito
-
-- Email: `kekomago@protonmail.com`
-- Instagram: `https://www.instagram.com/kekomago/`
-- Telefono: `07 44 44 02 46`
-
-Queste informazioni sono nel footer. Se cambiano, chiedi di aggiornarle.
