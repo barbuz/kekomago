@@ -49,9 +49,11 @@
 
 :root {
   --black: #000000;
+  --white: #ffffff;
   --gold: #edb05d;
   --gold-dark: #cc9955;
   --footer-bg: #1b1f23;
+  --pavement: url("images/backgrounds/pavement-footer.webp");
   --radius: 48px;
   --font-display: "Aladin", cursive;
   --font-nav: "Cagliostro", sans-serif;
@@ -72,7 +74,7 @@ html {
 body {
   margin: 0;
   background: var(--black);
-  color: #ffffff;
+  color: var(--white);
   font-family: var(--font-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -113,8 +115,8 @@ textarea {
   top: 0;
   z-index: 100;
   padding: 12px 20px;
-  background: #ffffff;
-  color: #000000;
+  background: var(--white);
+  color: var(--black);
   font-weight: 600;
 }
 
@@ -133,10 +135,10 @@ textarea {
 .button {
   display: inline-block;
   padding: 15px 35px;
-  border: 4px solid #ffffff;
+  border: 4px solid var(--white);
   border-radius: 100px;
-  background: #000000;
-  color: #ffffff;
+  background: var(--black);
+  color: var(--white);
   font-family: var(--font-button);
   font-size: 0.8rem;
   font-weight: 600;
@@ -151,19 +153,19 @@ textarea {
 .button:hover,
 .button:focus-visible {
   background: #161414;
-  color: #ffffff;
+  color: var(--white);
 }
 
 /* ---------- Header ---------- */
 
 .site-header {
   position: relative;
-  background-color: #000000;
-  background-image: url("images/backgrounds/pavement-footer.webp");
+  background-color: var(--black);
+  background-image: var(--pavement);
   background-position: 0 0;
   background-repeat: no-repeat;
   background-size: auto;
-  color: #ffffff;
+  color: var(--white);
 }
 
 .site-header::before {
@@ -211,7 +213,7 @@ textarea {
 }
 
 .site-title a {
-  color: #ffffff;
+  color: var(--white);
   text-decoration: none;
 }
 
@@ -227,7 +229,7 @@ textarea {
   font-size: 2rem;
   font-weight: 500;
   line-height: 1;
-  color: #ffffff;
+  color: var(--white);
 }
 
 .site-nav {
@@ -272,10 +274,10 @@ textarea {
 
 .video-section {
   padding: 32px 0 16px;
-  background: #000000;
+  background: var(--black);
 }
 
-.video-section--second {
+.video-section + .video-section {
   padding: 16px 0 32px;
 }
 
@@ -290,7 +292,7 @@ textarea {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius);
-  background: #000000;
+  background: var(--black);
 }
 
 .video-wrapper iframe {
@@ -306,20 +308,20 @@ textarea {
 .quote-section {
   position: relative;
   padding: 16px 0 0;
-  background-color: #000000;
-  background-image: url("images/backgrounds/pavement-footer.webp");
+  background-color: var(--black);
+  background-image: var(--pavement);
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
-  color: #ffffff;
+  color: var(--white);
 }
 
 .quote-section::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: #000000;
+  background: var(--black);
   opacity: 0.7;
 }
 
@@ -345,14 +347,14 @@ textarea {
   font-size: 2rem;
   font-weight: 400;
   line-height: 1.5;
-  color: #ffffff;
+  color: var(--white);
 }
 
 /* ---------- Gallery ---------- */
 
 .gallery-section {
   padding: 16px 0;
-  background: #000000;
+  background: var(--black);
 }
 
 .gallery-section .container {
@@ -399,18 +401,18 @@ textarea {
 .site-footer {
   position: relative;
   background-color: var(--footer-bg);
-  background-image: url("images/backgrounds/pavement-footer.webp");
+  background-image: var(--pavement);
   background-position: 0 0;
   background-repeat: no-repeat;
   background-size: auto;
-  color: #ffffff;
+  color: var(--white);
 }
 
 .site-footer::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: #000000;
+  background: var(--black);
   opacity: 0.7;
   pointer-events: none;
 }
@@ -449,7 +451,7 @@ textarea {
   font-size: 4rem;
   font-weight: 500;
   line-height: 30px;
-  color: #ffffff;
+  color: var(--white);
 }
 
 .footer-center h2 a {
@@ -480,7 +482,7 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  color: #ffffff;
+  color: var(--white);
   text-decoration: none;
   transition: color 0.3s ease;
 }
@@ -505,7 +507,7 @@ textarea {
 
 .contact-section {
   padding: 56px 16px 72px;
-  background: #ffffff;
+  background: var(--white);
   color: #333333;
 }
 
@@ -520,7 +522,7 @@ textarea {
   font-family: var(--font-display);
   font-size: 3rem;
   font-weight: 500;
-  color: #000000;
+  color: var(--black);
 }
 
 .contact-form {
@@ -541,7 +543,7 @@ textarea {
   padding: 12px 14px;
   border: 1px solid #767676;
   border-radius: 6px;
-  background: #ffffff;
+  background: var(--white);
   color: #111111;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -549,7 +551,7 @@ textarea {
 .form-field input:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: #000000;
+  border-color: var(--black);
   box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.15);
 }
 
@@ -567,21 +569,14 @@ textarea {
 .button--submit {
   justify-self: start;
   padding: 14px 34px;
-  border: 2px solid #000000;
-  background: #000000;
-  color: #ffffff;
-  font-family: var(--font-button);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 2.3px;
-  text-transform: uppercase;
+  border: 2px solid var(--black);
   cursor: pointer;
 }
 
 .button--submit:hover,
 .button--submit:focus-visible {
   background: #333333;
-  color: #ffffff;
+  color: var(--white);
 }
 
 .button--submit:disabled {
@@ -624,7 +619,7 @@ textarea {
 }
 
 .contact-alt a {
-  color: #000000;
+  color: var(--black);
 }
 
 /* ---------- Reveal on scroll ---------- */
@@ -736,8 +731,7 @@ textarea {
     text-align: center;
   }
 
-  .video-section,
-  .video-section--second {
+  .video-section {
     padding: 0;
   }
 

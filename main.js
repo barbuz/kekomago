@@ -21,7 +21,11 @@ if (navToggle && navMenu) {
   });
 
   document.addEventListener("click", (event) => {
-    if (!navMenu.contains(event.target) && !navToggle.contains(event.target)) {
+    if (
+      navMenu.classList.contains("is-open") &&
+      !navMenu.contains(event.target) &&
+      !navToggle.contains(event.target)
+    ) {
       closeMenu();
     }
   });
@@ -65,13 +69,13 @@ const contactForm = document.querySelector(".contact-form");
 if (contactForm) {
   const status = contactForm.querySelector(".form-status");
   const submitButton = contactForm.querySelector('button[type="submit"]');
-  const endpoint = "https://formsubmit.co/ajax/kekomago@protonmail.com";
+  const contactEmail = "kekomago@protonmail.com";
+  const endpoint = `https://formsubmit.co/ajax/${contactEmail}`;
 
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    if (!contactForm.checkValidity()) {
-      contactForm.reportValidity();
+    if (!contactForm.reportValidity()) {
       return;
     }
 
@@ -102,12 +106,12 @@ if (contactForm) {
       contactForm.reset();
       status.className = "form-status is-success";
       status.textContent = "Merci ! Votre message a bien été envoyé.";
-    } catch (error) {
+    } catch {
       status.className = "form-status is-error";
       status.textContent = "L’envoi a échoué. Écrivez-moi directement à ";
       const emailLink = document.createElement("a");
-      emailLink.href = "mailto:kekomago@protonmail.com";
-      emailLink.textContent = "kekomago@protonmail.com";
+      emailLink.href = `mailto:${contactEmail}`;
+      emailLink.textContent = contactEmail;
       status.append(emailLink, ".");
     } finally {
       window.clearTimeout(timeout);
