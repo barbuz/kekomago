@@ -53,7 +53,6 @@ Controlla l’anteprima. Se va bene, chiedi “Pubblica”, oppure clicca **Merg
 ## 4. Cose da non fare
 
 - Non cancellare il repository, il branch `main` o le cartelle `images/` e `fonts/`.
-- Non cambiare il dominio o il DNS: sono gestiti da barbuz.
 - Non incollare password, token o chiavi API in chat.
 - Non modificare a mano `style.css` o `main.js` se non sai cosa stai facendo: chiedi a OpenHands.
 
