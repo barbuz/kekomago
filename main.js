@@ -79,6 +79,9 @@ if (contactForm) {
     status.className = "form-status is-pending";
     status.textContent = "Envoi en cours…";
 
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10000);
+
     try {
       const payload = Object.fromEntries(new FormData(contactForm).entries());
       const response = await fetch(endpoint, {
@@ -88,6 +91,7 @@ if (contactForm) {
           Accept: "application/json",
         },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
       const data = await response.json().catch(() => ({}));
 
@@ -100,9 +104,13 @@ if (contactForm) {
       status.textContent = "Merci ! Votre message a bien été envoyé.";
     } catch (error) {
       status.className = "form-status is-error";
-      status.textContent = "L’envoi automatique a échoué. Redirection vers le formulaire sécurisé…";
-      contactForm.submit();
+      status.textContent = "L’envoi a échoué. Écrivez-moi directement à ";
+      const emailLink = document.createElement("a");
+      emailLink.href = "mailto:kekomago@protonmail.com";
+      emailLink.textContent = "kekomago@protonmail.com";
+      status.append(emailLink, ".");
     } finally {
+      window.clearTimeout(timeout);
       submitButton.disabled = false;
     }
   });
