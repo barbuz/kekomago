@@ -82,12 +82,12 @@
       <h2 class="contact-title">Contact</h2>
 
       <form class="contact-form"
-            action="https://formsubmit.co/kekomago@protonmail.com"
+            action="https://api.web3forms.com/submit"
             method="POST">
-        <input type="hidden" name="_subject" value="Nouveau message depuis kekomago.com">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="access_key" value="11b8460f-c2df-4849-8b0e-c28ba5252780">
+        <input type="hidden" name="subject" value="Nouveau message depuis kekomago.com">
+        <input type="hidden" name="from_name" value="Kekomago.com">
+        <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <div class="form-field">
           <label for="name">Nom <span aria-hidden="true">*</span></label>
@@ -100,8 +100,8 @@
         </div>
 
         <div class="form-field">
-          <label for="subject">Objet <span aria-hidden="true">*</span></label>
-          <input id="subject" name="subject" type="text" required>
+          <label for="objet">Objet <span aria-hidden="true">*</span></label>
+          <input id="objet" name="objet" type="text" required>
         </div>
 
         <div class="form-field">

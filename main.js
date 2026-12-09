@@ -63,14 +63,14 @@ if (revealItems.length) {
   }
 }
 
-/* Contact form: send through FormSubmit without leaving the page */
+/* Contact form: send through Web3Forms without leaving the page */
 const contactForm = document.querySelector(".contact-form");
 
 if (contactForm) {
   const status = contactForm.querySelector(".form-status");
   const submitButton = contactForm.querySelector('button[type="submit"]');
   const contactEmail = "kekomago@protonmail.com";
-  const endpoint = `https://formsubmit.co/ajax/${contactEmail}`;
+  const endpoint = "https://api.web3forms.com/submit";
 
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -87,14 +87,10 @@ if (contactForm) {
     const timeout = window.setTimeout(() => controller.abort(), 10000);
 
     try {
-      const payload = Object.fromEntries(new FormData(contactForm).entries());
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
+        headers: { Accept: "application/json" },
+        body: new FormData(contactForm),
         signal: controller.signal,
       });
       const data = await response.json().catch(() => ({}));
