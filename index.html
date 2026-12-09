@@ -19,6 +19,8 @@
   <link rel="icon" href="images/favicons/favicon-192.png" sizes="192x192">
   <link rel="apple-touch-icon" href="images/favicons/favicon-180.png">
 
+  <link rel="preload" href="images/backgrounds/pavement-footer.avif" as="image" type="image/avif" media="(min-width: 768px)">
+  <link rel="preload" href="images/backgrounds/pavement-footer-1280.avif" as="image" type="image/avif" media="(max-width: 767px)">
   <link rel="preload" href="fonts/aladin-zgnsjpjfprvjv5ff7i35.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cagliostro-zgnwjp5hm73bv5amnx-tvglomg.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -55,7 +57,11 @@
       <div class="header-top">
         <div class="header-logo">
           <a href="./" aria-label="Keko – Accueil">
-            <img src="images/logos/logo-header.png" alt="Logo Keko" width="300" height="300">
+            <picture>
+              <source type="image/avif" srcset="images/logos/logo-header.avif">
+              <source type="image/webp" srcset="images/logos/logo-header.webp">
+              <img src="images/logos/logo-header.png" alt="Logo Keko" width="300" height="300">
+            </picture>
           </a>
         </div>
 
@@ -88,26 +94,64 @@
   <main id="main">
     <section class="video-section" id="videos">
       <div class="container">
-        <div class="video-wrapper">
-          <iframe src="https://www.youtube.com/embed/1ECJAVsmQ14"
-                  title="Keko – Fête médiévale de Sauveterre-de-Guyenne 2026"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen></iframe>
+        <div class="video-wrapper video-facade"
+             data-video-id="1ECJAVsmQ14"
+             data-title="Keko – Fête médiévale de Sauveterre-de-Guyenne 2026">
+          <picture>
+            <source type="image/avif"
+                    srcset="images/videos/fete-medievale-2026-640.avif 640w, images/videos/fete-medievale-2026-768.avif 768w, images/videos/fete-medievale-2026.avif 1280w"
+                    sizes="(max-width: 1100px) calc(100vw - 32px), 1068px">
+            <img src="images/videos/fete-medievale-2026.webp"
+                 srcset="images/videos/fete-medievale-2026-640.webp 640w, images/videos/fete-medievale-2026-768.webp 768w, images/videos/fete-medievale-2026.webp 1280w"
+                 sizes="(max-width: 1100px) calc(100vw - 32px), 1068px"
+                 width="1280" height="720"
+                 alt=""
+                 loading="eager" decoding="async" fetchpriority="high">
+          </picture>
+          <button class="video-play" type="button"
+                  aria-label="Lire la vidéo : Keko – Fête médiévale de Sauveterre-de-Guyenne 2026">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <noscript>
+            <iframe src="https://www.youtube.com/embed/1ECJAVsmQ14"
+                    title="Keko – Fête médiévale de Sauveterre-de-Guyenne 2026"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+          </noscript>
         </div>
       </div>
     </section>
 
     <section class="video-section">
       <div class="container">
-        <div class="video-wrapper">
-          <iframe src="https://www.youtube.com/embed/Vlib8f8z8ao"
-                  title="Keko – Donner du sens 2023"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen></iframe>
+        <div class="video-wrapper video-facade"
+             data-video-id="Vlib8f8z8ao"
+             data-title="Keko – Donner du sens 2023">
+          <picture>
+            <source type="image/avif"
+                    srcset="images/videos/donner-du-sens-2023-640.avif 640w, images/videos/donner-du-sens-2023-768.avif 768w, images/videos/donner-du-sens-2023.avif 1280w"
+                    sizes="(max-width: 1100px) calc(100vw - 32px), 1068px">
+            <img src="images/videos/donner-du-sens-2023.webp"
+                 srcset="images/videos/donner-du-sens-2023-640.webp 640w, images/videos/donner-du-sens-2023-768.webp 768w, images/videos/donner-du-sens-2023.webp 1280w"
+                 sizes="(max-width: 1100px) calc(100vw - 32px), 1068px"
+                 width="1280" height="720"
+                 alt=""
+                 loading="lazy" decoding="async">
+          </picture>
+          <button class="video-play" type="button"
+                  aria-label="Lire la vidéo : Keko – Donner du sens 2023">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <noscript>
+            <iframe src="https://www.youtube.com/embed/Vlib8f8z8ao"
+                    title="Keko – Donner du sens 2023"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+          </noscript>
         </div>
       </div>
     </section>
@@ -134,86 +178,131 @@
         <div class="gallery-columns">
           <div class="gallery-column">
             <figure class="gallery-item reveal">
-              <img src="images/gallery/fete-medievale-2026-1200.webp"
-                   srcset="images/gallery/fete-medievale-2026-700.webp 700w, images/gallery/fete-medievale-2026-1200.webp 1200w"
-                   sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
-                   width="1024" height="600"
-                   alt="Keko en spectacle à la fête médiévale de Sauveterre-de-Guyenne"
-                   loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif"
+                        srcset="images/gallery/fete-medievale-2026-700.avif 700w, images/gallery/fete-medievale-2026-1200.avif 1200w"
+                        sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px">
+                <img src="images/gallery/fete-medievale-2026-1200.webp"
+                     srcset="images/gallery/fete-medievale-2026-700.webp 700w, images/gallery/fete-medievale-2026-1200.webp 1200w"
+                     sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
+                     width="1200" height="898"
+                     alt="Keko en spectacle à la fête médiévale de Sauveterre-de-Guyenne"
+                     loading="lazy" decoding="async">
+              </picture>
             </figure>
 
             <figure class="gallery-item gallery-item--shadow reveal">
-              <img src="images/gallery/mariage-1200.webp"
-                   srcset="images/gallery/mariage-700.webp 700w, images/gallery/mariage-1200.webp 1200w"
-                   sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
-                   width="1024" height="600"
-                   alt="Keko lors d’un spectacle de mariage"
-                   loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif"
+                        srcset="images/gallery/mariage-700.avif 700w, images/gallery/mariage-1200.avif 1200w"
+                        sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px">
+                <img src="images/gallery/mariage-1200.webp"
+                     srcset="images/gallery/mariage-700.webp 700w, images/gallery/mariage-1200.webp 1200w"
+                     sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
+                     width="1200" height="800"
+                     alt="Keko lors d’un spectacle de mariage"
+                     loading="lazy" decoding="async">
+              </picture>
             </figure>
 
             <figure class="gallery-item reveal">
-              <img src="images/gallery/magicien-1-1200.webp"
-                   srcset="images/gallery/magicien-1-700.webp 700w, images/gallery/magicien-1-1200.webp 1024w"
-                   sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
-                   width="1024" height="600"
-                   alt="Keko magicien sous les lumières"
-                   loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif"
+                        srcset="images/gallery/magicien-1-700.avif 700w, images/gallery/magicien-1-1200.avif 1024w"
+                        sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px">
+                <img src="images/gallery/magicien-1-1200.webp"
+                     srcset="images/gallery/magicien-1-700.webp 700w, images/gallery/magicien-1-1200.webp 1024w"
+                     sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
+                     width="1024" height="600"
+                     alt="Keko magicien sous les lumières"
+                     loading="lazy" decoding="async">
+              </picture>
             </figure>
 
             <figure class="gallery-item gallery-item--rounded reveal">
-              <img src="images/gallery/article-sud-ouest-1200.webp"
-                   srcset="images/gallery/article-sud-ouest-700.webp 700w, images/gallery/article-sud-ouest-1200.webp 1024w"
-                   sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
-                   width="1024" height="600"
-                   alt="Article de Sud Ouest consacré à Keko"
-                   loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif"
+                        srcset="images/gallery/article-sud-ouest-700.avif 700w, images/gallery/article-sud-ouest-1200.avif 1024w"
+                        sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px">
+                <img src="images/gallery/article-sud-ouest-1200.webp"
+                     srcset="images/gallery/article-sud-ouest-700.webp 700w, images/gallery/article-sud-ouest-1200.webp 1024w"
+                     sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
+                     width="1024" height="600"
+                     alt="Article de Sud Ouest consacré à Keko"
+                     loading="lazy" decoding="async">
+              </picture>
             </figure>
 
             <figure class="gallery-item reveal">
-              <img src="images/gallery/magicien-2-1200.webp"
-                   srcset="images/gallery/magicien-2-700.webp 700w, images/gallery/magicien-2-1200.webp 1024w"
-                   sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
-                   width="1024" height="600"
-                   alt="Keko devant son public"
-                   loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif"
+                        srcset="images/gallery/magicien-2-700.avif 700w, images/gallery/magicien-2-1200.avif 1024w"
+                        sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px">
+                <img src="images/gallery/magicien-2-1200.webp"
+                     srcset="images/gallery/magicien-2-700.webp 700w, images/gallery/magicien-2-1200.webp 1024w"
+                     sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
+                     width="1024" height="600"
+                     alt="Keko devant son public"
+                     loading="lazy" decoding="async">
+              </picture>
             </figure>
           </div>
 
           <div class="gallery-column">
             <figure class="gallery-item reveal">
-              <img src="images/gallery/rue-2026-1200.webp"
-                   srcset="images/gallery/rue-2026-700.webp 700w, images/gallery/rue-2026-1200.webp 1200w"
-                   sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
-                   width="1200" height="1178"
-                   alt="Rue animée lors de la fête médiévale"
-                   loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif"
+                        srcset="images/gallery/rue-2026-700.avif 700w, images/gallery/rue-2026-1200.avif 1200w"
+                        sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px">
+                <img src="images/gallery/rue-2026-1200.webp"
+                     srcset="images/gallery/rue-2026-700.webp 700w, images/gallery/rue-2026-1200.webp 1200w"
+                     sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
+                     width="1200" height="1178"
+                     alt="Rue animée lors de la fête médiévale"
+                     loading="lazy" decoding="async">
+              </picture>
             </figure>
 
             <figure class="gallery-item reveal">
-              <img src="images/gallery/portrait-1200.webp"
-                   srcset="images/gallery/portrait-700.webp 700w, images/gallery/portrait-1200.webp 1024w"
-                   sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
-                   width="1024" height="600"
-                   alt="Portrait de Keko"
-                   loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif"
+                        srcset="images/gallery/portrait-700.avif 700w, images/gallery/portrait-1200.avif 1024w"
+                        sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px">
+                <img src="images/gallery/portrait-1200.webp"
+                     srcset="images/gallery/portrait-700.webp 700w, images/gallery/portrait-1200.webp 1024w"
+                     sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
+                     width="1024" height="600"
+                     alt="Portrait de Keko"
+                     loading="lazy" decoding="async">
+              </picture>
             </figure>
 
             <figure class="gallery-item reveal">
-              <img src="images/gallery/portrait-noir-1200.webp"
-                   srcset="images/gallery/portrait-noir-700.webp 700w, images/gallery/portrait-noir-1200.webp 843w"
-                   sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
-                   width="843" height="1184"
-                   alt="Portrait en noir et blanc de Keko"
-                   loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif"
+                        srcset="images/gallery/portrait-noir-700.avif 700w, images/gallery/portrait-noir-1200.avif 843w"
+                        sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px">
+                <img src="images/gallery/portrait-noir-1200.webp"
+                     srcset="images/gallery/portrait-noir-700.webp 700w, images/gallery/portrait-noir-1200.webp 843w"
+                     sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
+                     width="843" height="1184"
+                     alt="Portrait en noir et blanc de Keko"
+                     loading="lazy" decoding="async">
+              </picture>
             </figure>
 
             <figure class="gallery-item reveal">
-              <img src="images/gallery/affiche-sauveterre-1200.webp"
-                   srcset="images/gallery/affiche-sauveterre-700.webp 700w, images/gallery/affiche-sauveterre-1200.webp 1024w"
-                   sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
-                   width="1024" height="600"
-                   alt="Affiche du spectacle de Sauveterre"
-                   loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif"
+                        srcset="images/gallery/affiche-sauveterre-700.avif 700w, images/gallery/affiche-sauveterre-1200.avif 1024w"
+                        sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px">
+                <img src="images/gallery/affiche-sauveterre-1200.webp"
+                     srcset="images/gallery/affiche-sauveterre-700.webp 700w, images/gallery/affiche-sauveterre-1200.webp 1024w"
+                     sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 64px), 538px"
+                     width="1024" height="600"
+                     alt="Affiche du spectacle de Sauveterre"
+                     loading="lazy" decoding="async">
+              </picture>
             </figure>
           </div>
         </div>
@@ -225,7 +314,11 @@
     <div class="footer-inner">
       <div class="footer-logo">
         <a href="./" aria-label="Keko – Accueil">
-          <img src="images/logos/logo-footer.png" alt="Logo Keko" width="300" height="300">
+          <picture>
+            <source type="image/avif" srcset="images/logos/logo-footer.avif">
+            <source type="image/webp" srcset="images/logos/logo-footer.webp">
+            <img src="images/logos/logo-footer.png" alt="Logo Keko" width="300" height="300" loading="lazy" decoding="async">
+          </picture>
         </a>
       </div>
 

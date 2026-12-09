@@ -19,6 +19,8 @@
   <link rel="icon" href="../images/favicons/favicon-192.png" sizes="192x192">
   <link rel="apple-touch-icon" href="../images/favicons/favicon-180.png">
 
+  <link rel="preload" href="../images/backgrounds/pavement-footer.avif" as="image" type="image/avif" media="(min-width: 768px)">
+  <link rel="preload" href="../images/backgrounds/pavement-footer-1280.avif" as="image" type="image/avif" media="(max-width: 767px)">
   <link rel="preload" href="../fonts/aladin-zgnsjpjfprvjv5ff7i35.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/cagliostro-zgnwjp5hm73bv5amnx-tvglomg.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
@@ -43,7 +45,11 @@
       <div class="header-top">
         <div class="header-logo">
           <a href="../" aria-label="Keko – Accueil">
-            <img src="../images/logos/logo-header.png" alt="Logo Keko" width="300" height="300">
+            <picture>
+              <source type="image/avif" srcset="../images/logos/logo-header.avif">
+              <source type="image/webp" srcset="../images/logos/logo-header.webp">
+              <img src="../images/logos/logo-header.png" alt="Logo Keko" width="300" height="300">
+            </picture>
           </a>
         </div>
 
@@ -120,7 +126,11 @@
     <div class="footer-inner">
       <div class="footer-logo">
         <a href="../" aria-label="Keko – Accueil">
-          <img src="../images/logos/logo-footer.png" alt="Logo Keko" width="300" height="300">
+          <picture>
+            <source type="image/avif" srcset="../images/logos/logo-footer.avif">
+            <source type="image/webp" srcset="../images/logos/logo-footer.webp">
+            <img src="../images/logos/logo-footer.png" alt="Logo Keko" width="300" height="300" loading="lazy" decoding="async">
+          </picture>
         </a>
       </div>
 

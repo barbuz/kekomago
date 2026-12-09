@@ -54,11 +54,25 @@
   --gold-dark: #cc9955;
   --footer-bg: #1b1f23;
   --pavement: url("images/backgrounds/pavement-footer.webp");
+  --pavement: image-set(
+    url("images/backgrounds/pavement-footer.avif") type("image/avif"),
+    url("images/backgrounds/pavement-footer.webp") type("image/webp")
+  );
   --radius: 48px;
   --font-display: "Aladin", cursive;
   --font-nav: "Cagliostro", sans-serif;
   --font-button: "Jost", sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --pavement: url("images/backgrounds/pavement-footer-1280.webp");
+    --pavement: image-set(
+      url("images/backgrounds/pavement-footer-1280.avif") type("image/avif"),
+      url("images/backgrounds/pavement-footer-1280.webp") type("image/webp")
+    );
+  }
 }
 
 *,
@@ -301,6 +315,75 @@ textarea {
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.video-facade {
+  cursor: pointer;
+}
+
+.video-facade img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-facade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--white);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.video-play:hover,
+.video-play:focus-visible {
+  background: rgba(0, 0, 0, 0.85);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.video-play svg {
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  fill: currentColor;
+}
+
+html:not(.js) .video-facade img,
+html:not(.js) .video-facade .video-play,
+html:not(.js) .video-facade::after {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .video-play {
+    width: 56px;
+    height: 56px;
+  }
+
+  .video-play svg {
+    width: 22px;
+    height: 22px;
+  }
 }
 
 /* ---------- Quote ---------- */

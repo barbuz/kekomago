@@ -115,3 +115,26 @@ if (contactForm) {
     }
   });
 }
+
+/* Replace video facades with YouTube players on demand */
+const videoFacades = document.querySelectorAll(".video-facade");
+
+videoFacades.forEach((facade) => {
+  facade.addEventListener("click", () => {
+    const videoId = facade.dataset.videoId;
+    if (!videoId) {
+      return;
+    }
+
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+    iframe.title = facade.dataset.title || "Vidéo YouTube";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+
+    facade.replaceChildren(iframe);
+    iframe.focus();
+  });
+});
