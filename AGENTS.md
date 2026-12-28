@@ -55,13 +55,10 @@ python3 -m http.server 12001
 
 - The contact form posts to Web3Forms via `main.js`.
 - Contact email: `kekomago@protonmail.com`.
-- `barbuz` is the technical expert.
-- `GUIDA.md` is the non-technical Italian guide for kekomago.
 
 ## Verification
 
 - Run `node --check main.js`.
-- Decode all AVIF files with Pillow to confirm they are valid.
 - Check the home and contact pages in the preview.
 - There is no automated test suite configured.
 
@@ -69,5 +66,5 @@ python3 -m http.server 12001
 
 - After any change, deploy the site locally and provide a preview link.
 - If the change is visual or content-only, offer to push it to `main`.
-- If the change is technical, such as image formats or page-loading behaviour, offer to open a pull request instead.
+- If the change is technical, such as image formats or page-loading behaviour, offer to open a pull request instead, to let someone review the code.
 - Only push, open a pull request or merge after the user confirms.
